@@ -1,5 +1,4 @@
-/** Shahina
-Business logic for customers: validate first, then call the DAO. */
+//Shahina
 package service;
 import dao.CustomerDao;
 import exception.CustomerNotFoundException;
@@ -9,6 +8,7 @@ import util.Validator;
 import java.sql.SQLException;
 import java.util.List;
 
+//business logic for customers: validate first, then call the DAO
 public class CustomerService {
     private final CustomerDao customerDao = new CustomerDao();
 
