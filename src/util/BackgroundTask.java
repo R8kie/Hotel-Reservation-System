@@ -8,7 +8,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 
 /**
- * Shahina MULTITHREADING with java.util.concurrent
+ * Shahina 
+ * MULTITHREADING with java.util.concurrent
  * Runs slow work (database queries) on a separate "db-worker" thread so the window never freezes,
  * then hands the result back to the Swing thread (Event Dispatch Thread).
  * ONE worker thread is used on purpose: all database calls run one after another,
@@ -39,7 +40,7 @@ public class BackgroundTask {
         });
     }
 
-    /** Called when the window closes: finish pending jobs (max 2 seconds) before closing the database. */
+    //Called when window closes: finish pending jobs (max 2 seconds) before closing the database
     public static void shutdownAndWait() {
         DB_EXECUTOR.shutdown();
         try {
