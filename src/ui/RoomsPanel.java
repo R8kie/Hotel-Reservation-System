@@ -1,6 +1,5 @@
 package ui;
 
-import exception.CustomerNotFoundException;
 import model.Customer;
 import model.Room;
 import service.CustomerService;
