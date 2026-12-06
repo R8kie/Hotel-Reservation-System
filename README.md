@@ -37,8 +37,8 @@ Package: Responsibility
 ## Team
 Member: Contribution 
 1. Irina: Model classes, RoomFactory, ReservationBuilder 
-2. ... : DatabaseManager, DAO layer 
-3. ... : Swing GUI (ui package), InputHelper
+2. Parizod: DatabaseManager, DAO layer 
+3. Sug'diyona: Swing GUI (ui package), InputHelper
 4. Shahina: Services, exceptions, BackgroundTask, validation, tests
 
 ## References
