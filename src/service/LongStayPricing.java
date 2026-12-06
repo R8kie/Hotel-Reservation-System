@@ -1,7 +1,6 @@
-/** Shahina 
-Strategy 2: 10% off when staying 7 nights or more */
+//Shahina
 package service;
-
+//Strategy 2: 10% off when staying 7 nights or more
 public class LongStayPricing implements PricingStrategy {
     public static final int MIN_NIGHTS = 7;
     public static final double DISCOUNT = 0.10;
