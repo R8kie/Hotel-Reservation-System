@@ -1,0 +1,8 @@
+===== RESERVATION REPORT =====
+Reservation #1 | Room 101 (STANDARD) | Customer: erfgh | 2026-12-07 -> 2026-12-24 (17 nights) | Total: $1009,80 | ACTIVE
+
+Revenue by room type:
+  STANDARD   $1009,80
+
+Total reservations: 1
+Active revenue: $1009,80

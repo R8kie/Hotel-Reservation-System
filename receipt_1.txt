@@ -1,0 +1,12 @@
+========== HOTEL RECEIPT ==========
+Reservation ID : 1
+Customer       : erfgh
+Email / Phone  : ghgjfkd@gmail.com / 12345678
+Room           : 101 (STANDARD)
+Check-in       : 2026-12-07
+Check-out      : 2026-12-24
+Nights         : 17
+Rate per night : $60,00
+TOTAL (incl. 10% tax, discounts applied): $1009,80
+Status         : ACTIVE
+===================================
