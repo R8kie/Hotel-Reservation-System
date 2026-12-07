@@ -1,4 +1,8 @@
 {
+  "code-runner.showRunIconInEditorTitleMenu": false,
   "java.project.sourcePaths": ["src", "test"],
-  "java.project.referencedLibraries": ["libs/**/*.jar"]
+  "java.project.referencedLibraries": {
+    "include": ["libs/**/*.jar"],
+    "exclude": ["libs/slf4j-api.jar"]
+  }
 }

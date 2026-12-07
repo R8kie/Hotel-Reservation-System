@@ -35,8 +35,8 @@ public class DatabaseManager {
         return connection;
     }
 
-    /** Creates tables if they don't exist and inserts sample rooms the first time. */
-    public void initialize() throws SQLException {
+    /** Creates missing tables and brings the room inventory up to its configured size. */
+    public synchronized void initialize() throws SQLException {
         Connection conn = getConnection();
         try (Statement st = conn.createStatement()) {
             st.execute("CREATE TABLE IF NOT EXISTS room ("
@@ -63,25 +63,62 @@ public class DatabaseManager {
         seedRooms(conn);
     }
 
+    private static final int ROOMS_PER_TYPE = 10;
+    private static final RoomInventory[] ROOM_INVENTORY = {
+            new RoomInventory("STANDARD", 1, 65),
+            new RoomInventory("DELUXE", 2, 110),
+            new RoomInventory("SUITE", 3, 220)
+    };
+
+    private record RoomInventory(String type, int floor, int nightlyRate) { }
+
     private void seedRooms(Connection conn) throws SQLException {
-        try (PreparedStatement count = conn.prepareStatement("SELECT COUNT(*) FROM room");
-             ResultSet rs = count.executeQuery()) {
-            if (rs.next() && rs.getInt(1) > 0) {
-                return;   // rooms already exist
+        conn.setAutoCommit(false);
+        try (PreparedStatement updateRate = conn.prepareStatement(
+                     "UPDATE room SET price = ? WHERE type = ? COLLATE NOCASE AND price <> ?");
+             PreparedStatement countRooms = conn.prepareStatement(
+                     "SELECT COUNT(*) FROM room WHERE type = ? COLLATE NOCASE");
+             PreparedStatement addRoom = conn.prepareStatement(
+                     "INSERT INTO room (room_number, type, price) "
+                             + "SELECT ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM room WHERE room_number = ?)")) {
+            for (RoomInventory target : ROOM_INVENTORY) {
+                updateRate.setInt(1, target.nightlyRate());
+                updateRate.setString(2, target.type());
+                updateRate.setInt(3, target.nightlyRate());
+                updateRate.executeUpdate();
+
+                countRooms.setString(1, target.type());
+                int roomCount;
+                try (ResultSet result = countRooms.executeQuery()) {
+                    result.next();
+                    roomCount = result.getInt(1);
+                }
+
+                int floorBase = target.floor() * 100;
+                for (int number = floorBase + 1; number < floorBase + 100 && roomCount < ROOMS_PER_TYPE; number++) {
+                    String roomNumber = Integer.toString(number);
+                    addRoom.setString(1, roomNumber);
+                    addRoom.setString(2, target.type());
+                    addRoom.setInt(3, target.nightlyRate());
+                    addRoom.setString(4, roomNumber);
+                    roomCount += addRoom.executeUpdate();
+                }
+                if (roomCount < ROOMS_PER_TYPE) {
+                    throw new SQLException("There are not enough room numbers for " + target.type() + ".");
+                }
             }
-        }
-        String[][] rooms = {
-            {"101", "STANDARD", "60"}, {"102", "STANDARD", "65"},
-            {"201", "DELUXE", "110"},  {"202", "DELUXE", "120"},
-            {"301", "SUITE", "220"},   {"302", "SUITE", "250"}
-        };
-        String sql = "INSERT INTO room (room_number, type, price) VALUES (?, ?, ?)";
-        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            for (String[] r : rooms) {
-                pstmt.setString(1, r[0]);
-                pstmt.setString(2, r[1]);
-                pstmt.setDouble(3, Double.parseDouble(r[2]));
-                pstmt.executeUpdate();
+            conn.commit();
+        } catch (SQLException failure) {
+            try {
+                conn.rollback();
+            } catch (SQLException rollbackFailure) {
+                failure.addSuppressed(rollbackFailure);
+                close();
+            }
+            throw failure;
+        } finally {
+            if (!conn.isClosed()) {
+                conn.setAutoCommit(true);
             }
         }
     }

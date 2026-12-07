@@ -1,8 +1,11 @@
 ===== RESERVATION REPORT =====
-Reservation #1 | Room 101 (STANDARD) | Customer: erfgh | 2026-12-07 -> 2026-12-24 (17 nights) | Total: $1009,80 | ACTIVE
+Reservation #1 | Room 101 (STANDARD) | Customer: erfgh | 2026-12-07 -> 2026-12-24 (17 nights) | Total: $1009.80 | ACTIVE
+Reservation #2 | Room 102 (STANDARD) | Customer: Demo Guest - Maya | 2026-12-08 -> 2026-12-10 (2 nights) | Total: $143.00 | ACTIVE
+Reservation #3 | Room 201 (DELUXE) | Customer: Demo Guest - Lina | 2026-12-08 -> 2026-12-11 (3 nights) | Total: $363.00 | ACTIVE
 
 Revenue by room type:
-  STANDARD   $1009,80
+  DELUXE     $363.00
+  STANDARD   $1152.80
 
-Total reservations: 1
-Active revenue: $1009,80
+Total reservations: 3
+Active revenue: $1515.80
