@@ -1,0 +1,12 @@
+========== HOTEL RECEIPT ==========
+Reservation ID : 3
+Customer       : Demo Guest - Lina
+Email / Phone  : lina.booking@hotel.example / +12025550102
+Room           : 201 (DELUXE)
+Check-in       : 2026-12-08
+Check-out      : 2026-12-11
+Nights         : 3
+Rate per night : $110.00
+TOTAL (incl. 10% tax, discounts applied): $363.00
+Status         : ACTIVE
+===================================
