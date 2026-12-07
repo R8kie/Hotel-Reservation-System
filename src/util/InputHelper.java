@@ -22,14 +22,14 @@ public class InputHelper {
         }
     }
 
-    public static double readDouble(Scanner scanner, String prompt) {
+    public static double readMaxPrice(Scanner scanner, String prompt) {
         while (true) {
             System.out.print(prompt);
             String input = scanner.nextLine().trim();
             try {
-                return Double.parseDouble(input);
-            } catch (NumberFormatException e) {
-                System.out.println("Please enter a valid number.");
+                return Validator.parseMaxPrice(input);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
             }
         }
     }

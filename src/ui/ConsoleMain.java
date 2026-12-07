@@ -94,7 +94,7 @@ public class ConsoleMain {
         LocalDate in = InputHelper.readDate(scanner, "Check-in");
         LocalDate out = InputHelper.readDate(scanner, "Check-out");
         String type = InputHelper.readString(scanner, "Room type (STANDARD/DELUXE/SUITE, Enter = any): ");
-        double maxPrice = InputHelper.readDouble(scanner, "Max price per night (0 = no limit): ");
+        double maxPrice = InputHelper.readMaxPrice(scanner, "Max price per night (0 = no limit): ");
 
         List<Room> rooms = reservationService.searchAvailableRooms(in, out, type, maxPrice);
         if (rooms.isEmpty()) {

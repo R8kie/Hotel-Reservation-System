@@ -4,7 +4,27 @@ import exception.InvalidDateRangeException;
 import java.time.LocalDate;
 //Shahina - input validation helpers
 public class Validator {
+    private static final String MAX_PRICE_ERROR =
+            "Enter 0 for any price, or a non-negative amount with up to two decimal places (for example, 120.50).";
+
     private Validator() { }
+
+    public static double parseMaxPrice(String input) {
+        String amount = input == null ? "" : input.strip();
+        if (!amount.matches("[0-9]+(?:[.,][0-9]{1,2})?")) {
+            throw new IllegalArgumentException(MAX_PRICE_ERROR);
+        }
+
+        double price = Double.parseDouble(amount.replace(',', '.'));
+        validateMaxPrice(price);
+        return price;
+    }
+
+    public static void validateMaxPrice(double price) {
+        if (!Double.isFinite(price) || price < 0) {
+            throw new IllegalArgumentException(MAX_PRICE_ERROR);
+        }
+    }
 
     //throws if the text is null or only spaces
     public static void requireNonBlank(String value, String fieldName) {

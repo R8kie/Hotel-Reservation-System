@@ -25,6 +25,9 @@ public class Main {
         } catch (Exception ignored) {
             // if it fails, Swing simply uses its default look
         }
-        SwingUtilities.invokeLater(() -> new MainFrame().setVisible(true));
+        SwingUtilities.invokeLater(() -> {
+            GuiUtil.installTheme();
+            new MainFrame().setVisible(true);
+        });
     }
 }

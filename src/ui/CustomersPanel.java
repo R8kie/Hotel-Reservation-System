@@ -1,6 +1,7 @@
 package ui;
 
 import model.Customer;
+import model.Reservation;
 import service.CustomerService;
 import service.ReservationService;
 import util.BackgroundTask;
@@ -16,9 +17,8 @@ import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
+import java.awt.Font;
 import java.awt.GridLayout;
-import model.Reservation;
 
 /** Bahodirova Sugdiyona U2510033 (GUI) - "Customers" tab: add, edit, delete, booking history. */
 public class CustomersPanel extends JPanel implements Refreshable {
@@ -26,24 +26,30 @@ public class CustomersPanel extends JPanel implements Refreshable {
     private final ReservationService reservationService;
     private final DefaultTableModel tableModel = GuiUtil.readOnlyModel("ID", "Name", "Email", "Phone");
     private final JTable table = new JTable(tableModel);
+    private final JLabel statusLabel = GuiUtil.text("Loading customers...", GuiUtil.MUTED, 13f, Font.PLAIN);
+    private final TableLookup lookup;
 
     public CustomersPanel(CustomerService customerService, ReservationService reservationService) {
         this.customerService = customerService;
         this.reservationService = reservationService;
 
-        setLayout(new BorderLayout(5, 5));
-        add(new JScrollPane(table), BorderLayout.CENTER);
+        GuiUtil.page(this);
+        GuiUtil.styleTable(table, 65, 220, 300, 175);
+        JTextField search = new JTextField(24);
+        lookup = new TableLookup(table, search, statusLabel, "customer", 0, 1, 2, 3);
 
-        JButton addButton = new JButton("Add");
+        JButton addButton = new JButton("Add customer");
         JButton editButton = new JButton("Edit");
         JButton deleteButton = new JButton("Delete");
         JButton historyButton = new JButton("Booking history");
-        JPanel buttons = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        buttons.add(addButton);
-        buttons.add(editButton);
-        buttons.add(deleteButton);
-        buttons.add(historyButton);
-        add(buttons, BorderLayout.SOUTH);
+        GuiUtil.styleButton(addButton, GuiUtil.ButtonStyle.PRIMARY);
+        GuiUtil.styleButton(editButton, GuiUtil.ButtonStyle.SECONDARY);
+        GuiUtil.styleButton(deleteButton, GuiUtil.ButtonStyle.DANGER);
+        GuiUtil.styleButton(historyButton, GuiUtil.ButtonStyle.SECONDARY);
+        add(GuiUtil.pageHeader("Customers", "Manage guest details and view past stays."), BorderLayout.NORTH);
+        add(GuiUtil.tableCard("Guest directory", table, statusLabel,
+                GuiUtil.actions(historyButton, editButton, deleteButton, addButton),
+                GuiUtil.field("Name, email, phone, or guest ID", search)), BorderLayout.CENTER);
 
         addButton.addActionListener(e -> addCustomer());
         editButton.addActionListener(e -> editCustomer());
@@ -58,7 +64,11 @@ public class CustomersPanel extends JPanel implements Refreshable {
             for (Customer c : list) {
                 tableModel.addRow(new Object[]{c.getCustomerId(), c.getName(), c.getEmail(), c.getPhone()});
             }
-        }, ex -> GuiUtil.showError(this, ex));
+            lookup.updateCount();
+        }, ex -> {
+            statusLabel.setText("Could not load customers.");
+            GuiUtil.showError(this, ex);
+        });
     }
 
     /** Shows a small form; returns {name, email, phone} or null if the user pressed Cancel. */
@@ -66,13 +76,10 @@ public class CustomersPanel extends JPanel implements Refreshable {
         JTextField nameField = new JTextField(name, 20);
         JTextField emailField = new JTextField(email, 20);
         JTextField phoneField = new JTextField(phone, 20);
-        JPanel form = new JPanel(new GridLayout(3, 2, 5, 5));
-        form.add(new JLabel("Name:"));
-        form.add(nameField);
-        form.add(new JLabel("Email:"));
-        form.add(emailField);
-        form.add(new JLabel("Phone:"));
-        form.add(phoneField);
+        JPanel form = GuiUtil.transparent(new GridLayout(3, 1, 0, 9));
+        form.add(GuiUtil.field("Name", nameField));
+        form.add(GuiUtil.field("Email", emailField));
+        form.add(GuiUtil.field("Phone", phoneField));
         int answer = JOptionPane.showConfirmDialog(this, form, title,
                 JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
         if (answer != JOptionPane.OK_OPTION) {

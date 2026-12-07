@@ -47,6 +47,7 @@ public class ReservationService {
     public List<Room> searchAvailableRooms(LocalDate in, LocalDate out, String type, double maxPrice)
             throws SQLException, InvalidDateRangeException {
         Validator.validateDateRange(in, out);
+        Validator.validateMaxPrice(maxPrice);
         List<Room> result = new ArrayList<>();
         for (Room room : roomDao.findAll()) {
             result.add(room);
@@ -54,7 +55,7 @@ public class ReservationService {
         // streams: keep only rooms that match the filters AND are free on those dates
         List<Room> filtered = result.stream()
                 .filter(r -> type == null || type.isEmpty() || r.getType().equalsIgnoreCase(type))
-                .filter(r -> maxPrice <= 0 || r.getPricePerNight() <= maxPrice)
+                .filter(r -> maxPrice == 0 || r.getPricePerNight() <= maxPrice)
                 .collect(Collectors.toList());
         List<Room> available = new ArrayList<>();
         for (Room r : filtered) {
