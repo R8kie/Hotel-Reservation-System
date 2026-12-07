@@ -1,4 +1,7 @@
 {
   "java.project.sourcePaths": ["src", "test"],
-  "java.project.referencedLibraries": ["libs/**/*.jar"]
+  "java.project.referencedLibraries": [
+    "libs/**/*.jar"
+  ],
+  "java.project.explorer.showNonJavaResources": false
 }
